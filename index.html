@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM d.o.o. – CNC Proizvodnja</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2f5f8f;
+      --dark: #1f2f3f;
+      --light: #f5f7fa;
+      --white: #ffffff;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      background: #fff
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #222;
+      background: #fff;
+      line-height: 1.6
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    /* ===== TOP BAR ===== */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      padding: 10px 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto
+    }
+
+    .topbar .row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+    .topbar-right
+    {
+       display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      gap: 2px !important;
+    }
+
+    .topbar-container {
+      display: flex !important;
+      flex-direction: row !important;
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .topbar-left .divider {
+      opacity: 0.7;
+      padding: 0 6px;
+    }
+
+    .topbar-brand img {
+      display: block;
+      height: 28px;
+      max-height: 34px;
+      width: auto;
+    }
+
+    .top-first-link-wrape {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      justify-content: top !important;
+      gap: 6px !important;
+    }
+
+    .top-bar-link-text-wrape {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      justify-content: top !important;
+      gap: 2px !important;
+    }
+
+    /* Topbar link bold label styling */
+    .top-link-bold {
+      font-family: 'Montserrat';
+      font-weight: 600; /* SemiBold */
+      font-style: normal;
+      font-size: 19.51px;
+      line-height: 19.51px;
+      letter-spacing: 0;
+      vertical-align: middle;
+      color:  #C1C1C1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Topbar link normal text styling */
+    .top-link-normal {
+      font-family: 'Montserrat', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 500; /* Medium */
+      font-style: normal;
+      font-size: 19.51px;
+      line-height: 19.51px;
+      leading-trim: none;
+      /* 5% of ~19.51px ≈ 1px */
+      letter-spacing: 1px;
+      vertical-align: middle;
+      color: #fff;
+      margin: 0;
+      display: inline-block;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #eee
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--primary)
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none
+    }
+
+    /* Nav typography: Montserrat */
+    nav a,
+    .site-nav a,
+    .footer-nav a {
+      font-family: 'Montserrat', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 500; /* Medium */
+      font-style: normal;
+      font-size: 20px;
+      line-height: 20px;
+      leading-trim: cap-height;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===== NAV TOGGLE (mobile) ===== */
+    .nav-toggle {
+      background: transparent;
+      border: 0;
+      display: none;
+      /* shown on small screens */
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .nav-toggle:focus {
+      outline: 2px solid rgba(47, 95, 143, 0.2);
+      border-radius: 6px
+    }
+
+    .nav-toggle .hamburger {
+      display: inline-block;
+      width: 28px;
+      height: 18px;
+      position: relative;
+    }
+
+    .nav-toggle .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--dark);
+      margin: 4px 0;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.2s ease;
+    }
+
+    /* When nav open - animate to X */
+    .nav-toggle.open .hamburger span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav-toggle.open .hamburger span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.open .hamburger span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Site nav (desktop default inline) */
+    .site-nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .site-nav .mobile-cta {
+      display: none;
+    }
+
+    /* Hide desktop CTA on small screens (we show mobile-cta instead) */
+    .desktop-cta {
+      display: inline-flex;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        gap: 12px;
+      }
+
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .site-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        transform: translateY(-110%);
+        background: #fff;
+        z-index: 1200;
+        padding: 80px 22px 22px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.36s cubic-bezier(.2, .9, .2, 1);
+        border-bottom: 1px solid #eee;
+      }
+
+      .site-nav.open {
+        transform: translateY(0);
+      }
+
+      .site-nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .site-nav a {
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+
+      .site-nav .mobile-cta {
+        display: block;
+        margin-top: 12px;
+        text-align: center;
+      }
+
+      .desktop-cta {
+        display: none;
+      }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      background-image: url('/sim-top-img.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+      padding: 120px 0 160px;
+      min-height: 420px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px
+    }
+
+    .hero p {
+      opacity: .9;
+      margin-bottom: 30px
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #fff;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 30px;
+    }
+
+    /* ===== SECTION ===== */
+    section {
+      padding: 80px 0
+    }
+
+    .section-title {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 10px
+    }
+
+    .section-head {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 24px
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 50px;
+      align-items: center
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: var(--radius)
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      background-color: #203F5E;
+      color: #fff
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px
+    }
+
+    .service-card {
+      background: #2c4158;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover
+    }
+
+    .service-card h4 {
+      padding: 16px;
+      font-size: 18px
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .cnc-section {
+      background: #1e3b57;
+      padding: 60px 20px;
+    }
+
+    .cnc-container {
+      max-width: 1400px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    /* LEFT */
+    .cnc-left {
+      color: #fff;
+    }
+
+    .cnc-left .label {
+      font-size: 14px;
+      letter-spacing: 2px;
+      opacity: 0.7;
+    }
+
+    .cnc-left h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      margin: 10px 0 20px;
+    }
+
+    .cnc-left p {
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 30px;
+      transition: opacity 0.4s ease;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-buttons button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-buttons button:hover {
+      background: #fff;
+      color: #1e3b57;
+    }
+
+    /* RIGHT */
+    .cnc-right {
+      display: flex;
+      gap: 20px;
+    }
+
+    .cnc-card {
+      position: relative;
+      flex: 1;
+      height: 420px;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cnc-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Overlay default */
+    .cnc-card .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 30px;
+      transition: 0.5s ease;
+    }
+
+    /* Content */
+    .cnc-card .content {
+      text-align: center;
+      color: #fff;
+      transition: 0.5s ease;
+    }
+
+    .cnc-card h4 {
+      font-size: 18px;
+      transition: 0.4s ease;
+    }
+
+    .cnc-card p {
+      font-size: 14px;
+      margin-top: 10px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.4s ease;
+    }
+
+    /* HOVER EFFECT */
+    .cnc-card:hover .overlay {
+      background:
+        linear-gradient(0deg, rgba(236, 246, 255, 0.48), rgba(236, 246, 255, 0.48)),
+        linear-gradient(0deg, rgba(236, 246, 255, 0.33), rgba(236, 246, 255, 0.33));
+      align-items: center;
+      padding-bottom: 0;
+    }
+
+    .cnc-card:hover h4 {
+      color: #1e63c6;
+      font-size: 20px;
+    }
+
+    .cnc-card:hover p {
+      opacity: 1;
+      transform: translateY(0);
+      color: #1e3b57;
+    }
+
+    /* Smooth scale (NO size change) */
+    .cnc-card:hover img {
+      transform: scale(1.05);
+      transition: transform 0.6s ease;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .cnc-right {
+        flex-direction: column;
+      }
+
+      .cnc-card {
+        height: 280px;
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .cnc-container {
+        grid-template-columns: 1fr;
+      }
+
+      .cnc-right {
+        flex-direction: column;
+      }
+
+      .cnc-card img {
+        height: 260px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cnc-left h2 {
+        font-size: 24px;
+      }
+
+      .cnc-left p {
+        font-size: 15px;
+      }
+    }
+
+
+    /* ===== PRODUCTS ===== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px
+    }
+
+    .product-card {
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 8px 8px 10px 8px;
+      text-align: center;
+      background: #2E6091;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      border-radius: 13px;
+    }
+
+    .services-cd-p {
+      color: #fff;
+      font-family: 'Clash Display', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 500;
+      font-size: 21px;
+      line-height: 25px;
+      letter-spacing: 0.01em;
+    }
+
+    .product-top-wrape {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .product-top-paragrph {
+      color: #000;
+      font-family: 'Montserrat';
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 22px;
+      margin-top: 25px;
+    }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: url('/assets/btm-bg-img.webp') center/cover no-repeat;
+      position: relative;
+      color: #fff;
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .cta .container {
+      position: relative;
+      text-align: center
+    }
+
+    .cta h2 {
+      font-size: 32px;
+      margin-bottom: 20px
+    }
+
+    .cta .hero-actions {
+      justify-content: center
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #fff;
+      border-top: 1px solid #eee;
+      padding: 30px 0;
+      font-size: 14px
+    }
+
+    .socials-link-wraper {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-img-wrape {
+      width: 150px;
+      flex: 0 0 auto;
+    }
+
+    .footer-img-wrape img {
+      width: 100%;
+      max-width: 150px;
+      height: auto;
+      display: block;
+    }
+
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background-color: rgba(0, 0, 0, 0.2);
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    .footer-btm-text-wrape {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px
+    }
+
+    /* Social icons in footer */
+    .socials-link-wraper {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .socials-link-wraper .social-link a {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+    }
+
+    .socials-link-wraper .social-link img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Footer navigation links */
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-nav a {
+      color: var(--dark);
+      text-decoration: none;
+      padding: 4px 6px;
+      transition: color 0.2s ease;
+      display: inline-block;
+    }
+
+    .footer-nav a:hover,
+    .footer-nav a:focus {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Responsive footer layout */
+    @media (max-width: 900px) {
+      .footer-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+        padding: 18px 0;
+      }
+
+      .footer-img-wrape {
+        width: 120px;
+        margin-bottom: 6px;
+      }
+
+      .socials-link-wraper {
+        order: 2;
+      }
+
+      .footer-nav {
+        order: 3;
+        justify-content: center;
+      }
+
+      .socials-link-wraper .social-link a {
+        width: 32px;
+        height: 32px;
+      }
+
+      .footer-row>div:last-child {
+        order: 4;
+        margin-top: 6px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-img-wrape {
+        width: 100px;
+      }
+
+      .socials-link-wraper .social-link a {
+        width: 28px;
+        height: 28px;
+      }
+
+      .footer-nav {
+        font-size: 13px;
+        gap: 6px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .footer-nav a {
+        flex: 0 0 33.333%;
+        text-align: center;
+        padding: 8px 0;
+      }
+
+      .footer-nav .sep {
+        display: none;
+      }
+    }
+
+    .footer-nav .sep {
+      color: #999;
+      padding: 0 6px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:900px) {
+      .about {
+        grid-template-columns: 1fr
+      }
+
+      .hero h1 {
+        font-size: 34px
+      }
+      /* Topbar - tablet and small laptops: stack left and right */
+      .topbar-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        width: 95%;
+      }
+      .topbar-right {
+        justify-content: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .top-first-link-wrape {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+      }
+      .top-bar-link-text-wrape {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .top-bar-link-text-wrape .top-link-normal {
+        max-width: 560px;
+        white-space: normal;
+        word-break: break-word;
+      }
+      .top-link-bold {
+        font-size: 18px;
+        line-height: 18px;
+        padding: 2px 5px;
+      }
+      .top-link-normal {
+        font-size: 18px;
+        line-height: 18px;
+        letter-spacing: 0.9px;
+      }
+    }
+
+    /* Mobile specific tweaks */
+    @media (max-width:600px) {
+      .topbar {
+        padding: 8px 0;
+        font-size: 13px;
+      }
+      .topbar-container {
+        width: 95%;
+        gap: 8px;
+      }
+      .topbar-left {
+        margin-bottom: 4px;
+      }
+      .topbar-brand img {
+        height: 22px;
+      }
+      .topbar-right {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .top-bar-link-text-wrape p {
+        font-size: 13px;
+        line-height: 1.2;
+      }
+      .top-bar-link-text-wrape .top-link-normal {
+        max-width: 320px;
+      }
+      .top-link-bold {
+        font-size: 16px;
+        line-height: 16px;
+        padding: 1px 4px;
+      }
+      .top-link-normal {
+        font-size: 15px;
+        line-height: 15px;
+        letter-spacing: 0.8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-container">
+      <div class="topbar-left">
+        <a href="/" class="topbar-brand" aria-label="SIM d.o.o. home">
+          <img src="/assets/top-bar.svg" alt="SIM d.o.o. logo">
+        </a>
+      </div>
+      <div class="topbar-right">
+        <div class="top-first-link-wrape">
+          <div class="top-bar-link-img-wrape">
+            <img src="/assets/email.svg" alt="email">
+          </div>
+          <div class="top-bar-link-text-wrape">
+            <p class="top-link-bold">Email:</p>
+            <p class="top-link-normal">info@sim.hr</p>
+          </div>
+        </div>
+        <div class="top-first-link-wrape">
+          <div class="top-bar-link-img-wrape">
+            <img src="/assets/call.svg" alt="call">
+          </div>
+          <div class="top-bar-link-text-wrape">
+            <p class="top-link-bold">Telefon:</p>
+            <p class="top-link-normal">+385 (0)XX XXX XXXX</p>
+          </div>
+        </div>
+        <div class="top-first-link-wrape">
+          <div class="top-bar-link-img-wrape">
+            <img src="/assets/location.svg" alt="location">
+          </div>
+          <div class="top-bar-link-text-wrape">
+            <p class="top-link-bold">Adresa:</p>
+            <p class="top-link-normal">Ulica 108. brigade ZNG 74, 35000 Slavonski Brod, Hrvatska</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+
+      <!-- Mobile nav toggle -->
+      <button class="nav-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#">Naslovna</a></li>
+          <li><a href="#">O nama</a></li>
+          <li><a href="#">Usluge</a></li>
+          <li><a href="#">Proizvodi</a></li>
+          <li><a href="#">Kontakt</a></li>
+        </ul>
+        <!-- Mobile-only CTA inside nav -->
+        <div class="mobile-cta">
+          <a href="#" class="btn">Contact Us →</a>
+        </div>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <a href="#" class="btn desktop-cta">Contact Us →</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Precizna CNC Proizvodnja na Koju Možete Računati</h1>
+      <p>Visokokvalitetna obrada, proizvodnja metalnih dijelova i inženjerska rješenja s točnošću.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn">Pogledajte Naše Usluge →</a>
+        <a href="#" class="btn-outline">Zatražite ponudu</a>
+      </div>
+    </div>
+    <!-- optional small note: replace assets/hero.svg with your image file (jpg/png) -->
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="container about">
+      <img src="/left one.webp" alt="CNC">
+      <div>
+        <div class="section-title">O NAMA</div>
+        <h2 class="section-head">SIM d.o.o. – Inženjerska Izvrsnost</h2>
+        <p>Tvrtka SIM d.o.o. smještena u industrijskoj zoni Slavonskog Broda, specijalizirana je za preciznu obradu
+          metalnih komponenti.</p>
+        <a href="#" class="btn" style="margin-top:20px">Saznajte Više →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="cnc-section">
+    <div class="cnc-container">
+
+      <!-- LEFT TESTIMONIAL -->
+      <div class="cnc-left">
+        <span class="label">USLUGE</span>
+        <h2>Naši CNC kapaciteti</h2>
+
+        <p id="testimonial-text">
+          Koristimo modernu CNC opremu za preciznu i pouzdanu proizvodnju metalnih komponenti.
+        </p>
+
+        <div class="nav-buttons">
+          <button id="prev">&#10094;</button>
+          <button id="next">&#10095;</button>
+        </div>
+      </div>
+
+      <!-- RIGHT CARDS -->
+      <div class="cnc-right">
+        <div class="cnc-card">
+          <img src="/assets/cd1-sim.webp" alt="">
+          <div class="overlay">
+            <div class="content">
+              <h4>CNC Glodanje</h4>
+              <p>Precizna obrada metalnih dijelova uz visoku točnost.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cnc-card">
+          <img src="/assets/cd2.webp" alt="">
+          <div class="overlay">
+            <div class="content">
+              <h4>CNC Tokarenje</h4>
+              <p>Horizontalni i vertikalni CNC strojevi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cnc-card">
+          <img src="/assets/cd3.webp" alt="">
+          <div class="overlay">
+            <div class="content">
+              <h4>Bušenje i Povrtanje</h4>
+              <p>Precizno bušenje za industrijske potrebe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js-testimonial.js"></script>
+
+  <!-- Mobile nav toggle script -->
+  <script>
+    (function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const siteNav = document.getElementById('site-navigation');
+      if (!toggle || !siteNav) return;
+
+      function setOpen(val) {
+        toggle.classList.toggle('open', val);
+        siteNav.classList.toggle('open', val);
+        toggle.setAttribute('aria-expanded', val ? 'true' : 'false');
+        document.body.classList.toggle('nav-open', val);
+      }
+
+      toggle.addEventListener('click', function (e) {
+        const isOpen = toggle.classList.contains('open');
+        setOpen(!isOpen);
+      });
+
+      // close on ESC
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && siteNav.classList.contains('open')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+
+      // close when clicking a link inside nav
+      siteNav.addEventListener('click', function (e) {
+        const link = e.target.closest('a');
+        if (link && siteNav.classList.contains('open')) {
+          setOpen(false);
+        }
+      });
+
+      // optional: close when clicking outside nav area
+      document.addEventListener('click', function (e) {
+        if (!siteNav.contains(e.target) && !toggle.contains(e.target) && siteNav.classList.contains('open')) {
+          setOpen(false);
+        }
+      });
+    })();
+  </script>
+
+
+  <!-- PRODUCTS -->
+  <section>
+    <div class="container">
+      <div class="product-top-wrape">
+        <div class="section-title">PROIZVODI</div>
+        <h2 class="section-head">Komponente izrađene po mjeri</h2>
+        <p class="product-top-paragrph">SIM d.o.o. proizvodi strojne dijelove, rezervne dijelove i komponente prema
+          crtežima, specifikacijama ili prototipovima klijenata. Naši proizvodi su precizni, izdržljivi i
+          visokokvalitetni za:</p>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card"><img src="/assets/cd1-sim.webp">
+          <p class="services-cd-p">Industrijske strojeve</p>
+        </div>
+        <div class="product-card"><img src="/assets/cd2.webp">
+          <p class="services-cd-p">Automobilski sektor</p>
+        </div>
+        <div class="product-card"><img src="/assets/cd3.webp">
+          <p class="services-cd-p">Energetiku</p>
+        </div>
+        <div class="product-card"><img src="/assets/cd4.webp">
+          <p class="services-cd-p">Alatnicu i kalupe</p>
+        </div>
+        <div class="product-card"><img src="/assets/cd5.webp">
+          <p class="services-cd-p">Automatizirane sustave</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>Tehnička konzultacija i strojni park</h2>
+      <div class="hero-actions">
+        <a href="#" class="btn">Zatraži Konzultaciju →</a>
+        <a href="#" class="btn-outline">Nazovite nas odmah</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-row">
+      <div class="footer-img-wrape">
+        <img src="/assets/footer-brand img.webp" alt="footer-brand-img">
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#">Naslovna</a>
+        <span class="sep">·</span>
+        <a href="#">O Nama</a>
+        <span class="sep">·</span>
+        <a href="#">Usluge</a>
+        <span class="sep">·</span>
+        <a href="#">Proizvodi</a>
+        <span class="sep">·</span>
+        <a href="#">Kontakt</a>
+      </nav>
+      <div class="socials-link-wraper">
+        <div class="social-link">
+          <a href="https://www.facebook.com/yourpage" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <img src="/assets/facebook.svg" alt="facebook">
+          </a>
+        </div>
+        <div class="social-link">
+          <a href="https://www.youtube.com/yourchannel" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <img src="/assets/youtube.svg" alt="youtube">
+          </a>
+        </div>
+        <div class="social-link">
+          <a href="https://www.pinterest.com/yourprofile" target="_blank" rel="noopener noreferrer"
+            aria-label="Pinterest">
+            <img src="/assets/pinterst.svg" alt="pinterest">
+          </a>
+        </div>
+        <div class="social-link">
+          <a href="https://www.instagram.com/yourprofile" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram">
+            <img src="/assets/instagram.svg" alt="instagram">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-btm-text-wrape">
+      <div>© 2025 SIM d.o.o. All rights reserved.</div>
+    </div>
+
+  </footer>
+
+</body>
+
+</html>
